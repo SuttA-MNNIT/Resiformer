@@ -1,0 +1,8 @@
+Measured inputs from the Skoltech Anomaly Benchmark (SKAB)
+Iurii D. Katser and Vyacheslav O. Kozitsin, 2020.
+https://doi.org/10.34740/KAGGLE/DSV/1693952
+Upstream repository: https://github.com/waico/SKAB
+Source paths: data/valve1/{0,1,2,4,5,6,8,10}.csv.
+The distributed excerpts contain the header and first 800 recorded observations per file. Timestamps, channels and original anomaly/changepoint labels are preserved. Encodings, line endings and file lengths may differ from upstream. These are eight fixed prefixes used for a case study. They do not constitute the full SKAB benchmark.
+Upstream repository license: GNU General Public License version 3; see COPYING and https://github.com/waico/SKAB/blob/master/LICENSE. Published data and their authorship remain attributed to the benchmark maintainers. Run check_source.py to compare the included records with the upstream CSV files when online.
+

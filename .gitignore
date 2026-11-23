@@ -1,0 +1,28 @@
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Manuscript documents and Word generation helpers (local only)
+*.docx
+build_updated_paper.py
+update_response_letter.py
+ResiFormer/evidence/orig_media/
+
+# Large external benchmark archives (download instructions in README.md)
+ResiFormer/data/hai/*.csv.gz
+ResiFormer/data/swat/
+
+# Large per-window prediction dumps and classical sklearn pickles (metrics/events/sensitivity CSVs + PyTorch weights retained)
+ResiFormer/evidence/**/predictions_*.csv.gz
+ResiFormer/evidence/**/*.joblib
+
+# Runtime logs
+gerd_resilience_framework/logs/
+*.log

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GERD Anomaly Detection</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 20px; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px #ccc; max-width: 800px; margin: auto; }
+        h2 { text-align: center; color: #333; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { margin-bottom: 5px; color: #555; }
+        input[type="text"] { padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        .btn { background-color: #5cb85c; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; }
+        .result { text-align: center; margin-top: 20px; font-size: 22px; font-weight: bold; padding: 10px; border-radius: 5px;}
+        .normal { color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb;}
+        .anomaly { color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>GERD Cyber-Physical System Monitor</h2>
+        <form action="{{ url_for('predict_datapoint') }}" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="sensor1">Sensor 1 Value</label>
+                    <input type="text" id="sensor1" name="sensor1" placeholder="e.g., 5.0" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor2">Sensor 2 Value</label>
+                    <input type="text" id="sensor2" name="sensor2" placeholder="e.g., 3.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor3">Sensor 3 Value</label>
+                    <input type="text" id="sensor3" name="sensor3" placeholder="e.g., 1.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor4">Sensor 4 Value</label>
+                    <input type="text" id="sensor4" name="sensor4" placeholder="e.g., 0.2" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor5">Sensor 5 Value</label>
+                    <input type="text" id="sensor5" name="sensor5" placeholder="e.g., 5.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor6">Sensor 6 Value</label>
+                    <input type="text" id="sensor6" name="sensor6" placeholder="e.g., 3.4" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor7">Sensor 7 Value</label>
+                    <input type="text" id="sensor7" name="sensor7" placeholder="e.g., 1.6" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor8">Sensor 8 Value</label>
+                    <input type="text" id="sensor8" name="sensor8" placeholder="e.g., 0.3" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor9">Sensor 9 Value</label>
+                    <input type="text" id="sensor9" name="sensor9" placeholder="e.g., 5.0" required>
+                </div>
+                <div class="form-group">
+                    <label for="sensor10">Sensor 10 Value</label>
+                    <input type="text" id="sensor10" name="sensor10" placeholder="e.g., 3.5" required>
+                </div>
+            </div>
+            <button type="submit" class="btn">Check System Status</button>
+        </form>
+
+        {% if results %}
+            <div class="result {% if 'Anomaly' in results %}anomaly{% else %}normal{% endif %}">
+                {{ results }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-selfcheck.json
+
+# Artifacts
+/artifacts/*
+!/artifacts/.gitkeep
+/logs/
+
+# IDE
+.idea/
+.vscode/
+
+# Other
+*.DS_Store
