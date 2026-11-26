@@ -23,6 +23,10 @@ ResiFormer/data/swat/
 ResiFormer/evidence/**/predictions_*.csv.gz
 ResiFormer/evidence/**/*.joblib
 
-# Runtime logs
+# Runtime logs and LaTeX build intermediates
 gerd_resilience_framework/logs/
 *.log
+paper_ieee/*.aux
+paper_ieee/*.bbl
+paper_ieee/*.blg
+paper_ieee/*.out
