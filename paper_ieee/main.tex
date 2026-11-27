@@ -388,12 +388,12 @@ Table~\ref{tab:ablations} and Fig.~\ref{fig:ablation} quantify each architectura
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=\columnwidth]{fig2_ablation_4suites.pdf}
+    \includegraphics[width=\textwidth]{fig2_ablation_4suites.pdf}
     \caption{Controlled ablation across all four suites (3-seed mean $\pm$ SD). Removing the Drift Gate collapses precision under ambient drift (SKAB-8, SKAB-20, HAI) and degrades PR-AUC on SWaT; removing $W_{\mathrm{sp}}$ drops $F_1$ on $79$-channel HAI ($-4.5\%$) and PR-AUC on SWaT ($-3.8\%$); removing Attention lowers SKAB-8/SKAB-20 accuracy and delays SKAB-20 detection by $18\text{ s}$.}
     \label{fig:ablation}
-\end{figure}
+\end{figure*}
 
 Each architectural pillar exhibits a distinct, measurable physical role:
 \begin{itemize}
@@ -409,12 +409,12 @@ Each architectural pillar exhibits a distinct, measurable physical role:
 \subsection{Operational Readiness: Detection Delay and Latency Sensitivity}
 Fig.~\ref{fig:ecdf} plots the empirical cumulative distribution function (ECDF) of detection delay $\Delta t_D$ from attack onset across all $38 \times 3 = 114$ HAI episodes and $35 \times 3 = 105$ SWaT episodes. On HAI~21.03, \textit{ResiFormer} detects $36/38$ attacks ($94.7\%$ episode coverage) with $21.9 \pm 0.5\text{ s}$ mean delay—matching the uncalibrated false-alarm-heavy Transformers in episode speed while keeping normal false positives under $1\%$. Table~\ref{tab:lambda} reports delay-penalized $F_{1,\lambda} = F_1 \exp(-\lambda \overline{\Delta t_D})$ across $\lambda \in \{0, 0.1, 0.25, 0.5, 1.0\}\text{ s}^{-1}$ on HAI~21.03, demonstrating that \textit{ResiFormer} leads all deep baselines at operational penalties ($\lambda \le 0.25\text{ s}^{-1}$).
 
-\begin{figure}[t]
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=\columnwidth]{fig4_delay_ecdf.pdf}
+    \includegraphics[width=\textwidth]{fig4_delay_ecdf.pdf}
     \caption{Empirical cumulative distribution of detection delay $\Delta t_D$ from attack onset across 3 seeds on Complete HAI 21.03 ($38$ attacks) and SWaT ($35$ attacks). On HAI, \textit{ResiFormer} matches heavy Transformers in episode speed ($21.9\text{ s}$, $36/38$ attacks) with $<1\%$ FAR; on SWaT, TranAD and Anomaly Transformer reach earlier triggers only by saturating $>64\%$ of normal windows ($>255{,}000$ FPs).}
     \label{fig:ecdf}
-\end{figure}
+\end{figure*}
 
 \begin{table}[!t]
 \centering
@@ -440,22 +440,22 @@ GDN             & 0.3102 & 0.0063 & 2.0e-5 & 1.8e-9 & 1.9e-17 \\
 \subsection{Qualitative Mechanism Analysis on Measured Telemetry}
 Fig.~\ref{fig:case} inspects normalized continuous anomaly scores $S_t / \tau_{0.99}$ across two representative scenarios. In Fig.~\ref{fig:case}(a) (SKAB-8 test run \texttt{valve1/8.csv}), thermal drift across nominal operation pushes \texttt{no\_drift} persistently to $3\times$ the calibrated threshold throughout the healthy interval ($t \in [0, 557]$), triggering false alarms at every sample. Enabling Drift-Stabilized Input Gating suppresses ambient variance below $\tau_{0.99}$ before $t=557$ and produces a crisp step transition past $2.3\,\tau_{0.99}$ immediately upon valve closure. In Fig.~\ref{fig:case}(b) (Complete HAI~21.03 \texttt{HAI-test1}, first attack episode), \textit{ResiFormer} stabilizes normal multi-regime baseline residuals near $0.25\,\tau_{0.99}$ throughout $t-t_{\mathrm{onset}} \in [-300, 0]$ (eliminating the pre-attack false-alarm floor of \texttt{no\_drift}) and rises above $12\,\tau_{0.99}$ shortly after physical attack onset.
 
-\begin{figure}[t]
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=\columnwidth]{fig5_case_study.pdf}
+    \includegraphics[width=\textwidth]{fig5_case_study.pdf}
     \caption{Continuous score trajectories $S_t / \tau_{0.99}$ on (a) SKAB-8 (\texttt{valve1/8.csv}) and (b) HAI~21.03 (\texttt{HAI-test1}, Episode 1). Drift gating prevents pre-fault false-alarm saturation while preserving sharp multi-sensor attack onset detection.}
     \label{fig:case}
-\end{figure}
+\end{figure*}
 
 \subsection{Parameter Footprint and Edge CPU Deployment Budget}
 Table~\ref{tab:latency} and Fig.~\ref{fig:pareto} present single-thread CPU latency, $64$-window batch throughput, and trainable parameter counts. Despite combining temporal attention, a compressed latent bottleneck, cross-channel $W_{\mathrm{sp}}$, and one-step dynamics, \textit{ResiFormer} requires only $3{,}086$ parameters on SKAB ($C=8$), $6{,}794$ on SWaT ($C=44$), and $12{,}884$ on HAI~21.03 ($C=79$)---$15\times$--$26\times$ fewer parameters than WindowAE ($333{,}904$) and $39\times$ fewer than USAD ($501{,}376$) on HAI. Single-window inference completes in $p_{50} = 1.43\text{--}2.11\text{ ms}$ ($p_{95} = 2.48\text{--}4.73\text{ ms}$) on a single CPU thread, consuming under $4.2\%$ of a standard $50\text{ ms}$ PLC scan cycle and executing $>450\times$ faster than the $1\text{ s}$ SCADA telemetry cadence. Batch throughput reaches $10{,}731$--$14{,}468$ windows/s, enabling centralized monitoring of dozens of parallel plant units on commodity industrial PCs without GPUs.
 
-\begin{figure}[t]
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=\columnwidth]{fig3_pareto_latency.pdf}
+    \includegraphics[width=\textwidth]{fig3_pareto_latency.pdf}
     \caption{Accuracy vs.\ single-window CPU latency Pareto frontier on Full HAI 21.03 and SWaT ($3$-seed mean $\pm$ SD). \textit{ResiFormer (Full)} occupies the upper-left Pareto optimum well inside the $50\text{ ms}$ PLC scan cycle budget.}
     \label{fig:pareto}
-\end{figure}
+\end{figure*}
 
 \begin{table}[!t]
 \centering
